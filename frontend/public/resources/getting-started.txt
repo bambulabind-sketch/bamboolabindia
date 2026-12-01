@@ -1,0 +1,13 @@
+GETTING STARTED WITH 3D PRINTING
+
+1. Follow the assembly and safety instructions supplied with your printer.
+2. Place the printer on a stable surface with the required ventilation.
+3. Check the build plate, nozzle, filament path, and printer calibration.
+4. Select a model and open it in compatible slicing software.
+5. Choose the profile matching your printer, nozzle, and filament.
+6. Preview the sliced layers and check supports and build-plate adhesion.
+7. Monitor the beginning of the print. Keep clear of moving and hot parts.
+8. Let the plate cool before removing the model.
+9. Store filament dry and follow the printer maintenance schedule.
+
+For product-specific advice, use the Support page in this store.

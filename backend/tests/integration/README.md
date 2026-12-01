@@ -1,0 +1,1 @@
+API plus MongoDB replica-set tests: session/CSRF, RBAC, ownership, unique constraints, concurrent stock reservations, checkout idempotency, webhook raw-body verification/deduplication, refunds, outbox retries, and error envelopes.

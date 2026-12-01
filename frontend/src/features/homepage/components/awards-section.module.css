@@ -1,0 +1,150 @@
+.section {
+  padding: 0 24px 112px;
+  background: #fff;
+  color: var(--ink);
+}
+.inner {
+  max-width: 1200px;
+  margin-inline: auto;
+}
+.heading {
+  margin: 0 0 24px;
+  font-size: 34px;
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.5px;
+  text-align: center;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+.awards {
+  grid-row: span 2;
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+  min-width: 0;
+  padding: 40px;
+  background: #f5f5f5;
+}
+.cover {
+  display: block;
+}
+.cover img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.badges {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: auto;
+}
+.badges a,
+.badges img {
+  display: block;
+}
+.badges img {
+  max-width: 100%;
+  object-fit: contain;
+}
+.review {
+  display: block;
+  min-width: 0;
+  min-height: 286px;
+  padding: 28px;
+  background: #f5f5f5;
+}
+.logo {
+  display: block;
+  max-width: 100%;
+  height: 32px;
+  object-fit: contain;
+  object-position: left center;
+}
+.review h3 {
+  display: -webkit-box;
+  overflow: hidden;
+  margin: 18px 0 12px;
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.3;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  line-clamp: 2;
+}
+.review p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.5;
+}
+.review:hover h3 {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+@media (max-width: 1023px) {
+  .section {
+    padding: 0 24px 72px;
+  }
+  .heading {
+    font-size: 30px;
+  }
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .awards {
+    grid-column: 1/-1;
+    grid-row: auto;
+    display: grid;
+    grid-template-columns: minmax(0, 280px) minmax(0, 1fr);
+    align-items: center;
+    justify-content: center;
+    gap: 32px;
+  }
+  .badges {
+    flex-wrap: wrap;
+    justify-content: center;
+    margin: 0;
+    gap: 24px;
+  }
+  .review {
+    min-height: 260px;
+  }
+}
+@media (max-width: 639px) {
+  .section {
+    padding: 0 16px 48px;
+  }
+  .heading {
+    font-size: 28px;
+  }
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .awards {
+    display: flex;
+    gap: 28px;
+    padding: 28px;
+  }
+  .cover {
+    width: min(100%, 304px);
+    margin-inline: auto;
+  }
+  .badges {
+    width: 100%;
+    justify-content: space-between;
+    max-width: 304px;
+    margin-inline: auto;
+  }
+  .review {
+    min-height: 0;
+    padding: 28px;
+  }
+  .review h3 {
+    margin-top: 16px;
+  }
+}

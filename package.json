@@ -1,0 +1,35 @@
+{
+  "name": "commerce-platform",
+  "version": "0.1.0",
+  "private": true,
+  "workspaces": [
+    "frontend",
+    "backend"
+  ],
+  "engines": {
+    "node": ">=22.14.0"
+  },
+  "scripts": {
+    "dev": "concurrently -k -n api,web \"npm:dev:api\" \"npm:dev:web\"",
+    "dev:web": "npm run dev -w @commerce/frontend",
+    "dev:api": "npm run dev -w @commerce/backend",
+    "build": "npm run build -w @commerce/backend && npm run build -w @commerce/frontend",
+    "typecheck": "npm run typecheck --workspaces",
+    "seed:homepage": "npm run seed:homepage -w @commerce/backend",
+    "test:api": "npm run test -w @commerce/backend",
+    "db:local": "node scripts/start-local-mongo.mjs",
+    "test:components": "vitest run",
+    "test:links": "node scripts/verify-local-links.mjs",
+    "test": "npm run test:components && npm run test:api"
+  },
+  "devDependencies": {
+    "@testing-library/jest-dom": "8.0.0",
+    "@testing-library/react": "16.3.3",
+    "@testing-library/user-event": "14.6.13",
+    "concurrently": "^9.2.0",
+    "jsdom": "26.1.0",
+    "prettier": "3.10.1",
+    "typescript": "^5.9.3",
+    "vitest": "5.1.2"
+  }
+}

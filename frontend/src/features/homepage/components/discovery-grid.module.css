@@ -1,0 +1,149 @@
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  padding-top: 18px;
+  background: #fff;
+}
+
+.card {
+  position: relative;
+  isolation: isolate;
+  min-width: 0;
+  min-height: 460px;
+  aspect-ratio: 1.8;
+  overflow: hidden;
+  background: #f5f5f5;
+  color: var(--ink);
+  text-align: center;
+}
+
+.image {
+  /* The supplied assets have generous blank margins. Keep their natural
+     proportions and center the complete product groups inside each tile. */
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  display: block;
+  width: auto;
+  max-width: none;
+  height: 100%;
+  object-fit: contain;
+  transform: translateX(-50%);
+}
+
+.copy {
+  position: relative;
+  z-index: 1;
+  padding: 38px 24px 0;
+}
+
+.category {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.title {
+  max-width: 42rem;
+  margin: 5px auto 0;
+  font-size: 34px;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.5px;
+}
+
+.card[data-card='filaments'] .title {
+  max-width: 31.25rem;
+}
+
+.card[data-card='makers-supply'] .title {
+  max-width: 39rem;
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0 22px;
+  margin-top: 10px;
+}
+
+.link {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  min-height: 32px;
+  color: var(--brand-green);
+  font-size: 18px;
+  line-height: 1.4;
+  text-underline-offset: 4px;
+}
+
+.link:hover {
+  color: #008c35;
+  text-decoration: underline;
+}
+
+@media (max-width: 1439px) {
+  .copy {
+    padding-top: 30px;
+  }
+
+  .title {
+    font-size: 30px;
+  }
+}
+
+@media (max-width: 1199px) {
+  .card {
+    min-height: 0;
+    height: calc(170px + 25vw);
+    aspect-ratio: auto;
+  }
+
+  .image {
+    width: 185%;
+    height: auto;
+  }
+
+  .copy {
+    padding: 28px 18px 0;
+  }
+
+  .title {
+    font-size: 28px;
+  }
+
+  .link {
+    min-height: 44px;
+    font-size: 17px;
+  }
+}
+
+@media (max-width: 639px) {
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+    padding-top: 12px;
+  }
+
+  .card {
+    height: calc(190px + 50vw);
+  }
+
+  .title {
+    max-width: 24rem;
+    font-size: 27px;
+    letter-spacing: -0.4px;
+  }
+
+  .category {
+    font-size: 17px;
+  }
+
+  .links {
+    margin-top: 6px;
+  }
+}

@@ -1,0 +1,659 @@
+.
+├── backend/
+│   ├── scripts/
+│   │   ├── homepage-content.ts
+│   │   ├── README.md
+│   │   └── seed-homepage.ts
+│   ├── src/
+│   │   ├── config/
+│   │   │   ├── auth.ts
+│   │   │   ├── cors.ts
+│   │   │   ├── database.ts
+│   │   │   ├── env.ts
+│   │   │   ├── logger.ts
+│   │   │   └── storage.ts
+│   │   ├── database/
+│   │   │   ├── indexes/
+│   │   │   │   └── README.md
+│   │   │   ├── migrations/
+│   │   │   │   └── README.md
+│   │   │   ├── seeds/
+│   │   │   │   └── README.md
+│   │   │   ├── connection.ts
+│   │   │   └── transaction.ts
+│   │   ├── events/
+│   │   │   ├── event-dispatcher.ts
+│   │   │   ├── event-types.ts
+│   │   │   ├── outbox.model.ts
+│   │   │   └── outbox.repository.ts
+│   │   ├── health/
+│   │   │   ├── health.controller.ts
+│   │   │   └── health.routes.ts
+│   │   ├── infrastructure/
+│   │   │   ├── email/
+│   │   │   │   ├── templates/
+│   │   │   │   │   ├── order-confirmation.ts
+│   │   │   │   │   ├── reset-password.ts
+│   │   │   │   │   └── verify-email.ts
+│   │   │   │   └── email.client.ts
+│   │   │   ├── jobs/
+│   │   │   │   └── job-store.ts
+│   │   │   ├── logger/
+│   │   │   │   └── logger.ts
+│   │   │   ├── payments/
+│   │   │   │   ├── payment.gateway.ts
+│   │   │   │   └── provider.adapter.ts
+│   │   │   └── storage/
+│   │   │       └── storage.client.ts
+│   │   ├── jobs/
+│   │   │   ├── cleanup-sessions.job.ts
+│   │   │   ├── expire-reservations.job.ts
+│   │   │   ├── outbox-dispatch.job.ts
+│   │   │   └── reconcile-payments.job.ts
+│   │   ├── middleware/
+│   │   │   ├── authenticate.middleware.ts
+│   │   │   ├── authorize.middleware.ts
+│   │   │   ├── cors.middleware.ts
+│   │   │   ├── csrf.middleware.ts
+│   │   │   ├── error.middleware.ts
+│   │   │   ├── idempotency.middleware.ts
+│   │   │   ├── not-found.middleware.ts
+│   │   │   ├── rate-limit.middleware.ts
+│   │   │   ├── request-context.middleware.ts
+│   │   │   ├── request-logger.middleware.ts
+│   │   │   ├── security.middleware.ts
+│   │   │   └── validate.middleware.ts
+│   │   ├── modules/
+│   │   │   ├── audit/
+│   │   │   │   ├── audit.controller.ts
+│   │   │   │   ├── audit.model.ts
+│   │   │   │   ├── audit.repository.ts
+│   │   │   │   ├── audit.routes.ts
+│   │   │   │   ├── audit.service.ts
+│   │   │   │   ├── audit.types.ts
+│   │   │   │   ├── audit.validation.ts
+│   │   │   │   ├── index.ts
+│   │   │   │   └── README.md
+│   │   │   ├── auth/
+│   │   │   │   ├── auth.controller.ts
+│   │   │   │   ├── auth.repository.ts
+│   │   │   │   ├── auth.routes.ts
+│   │   │   │   ├── auth.service.ts
+│   │   │   │   ├── auth.types.ts
+│   │   │   │   ├── auth.validation.ts
+│   │   │   │   ├── index.ts
+│   │   │   │   ├── password.service.ts
+│   │   │   │   ├── permissions.ts
+│   │   │   │   ├── README.md
+│   │   │   │   ├── session.model.ts
+│   │   │   │   ├── session.repository.ts
+│   │   │   │   ├── verification-token.model.ts
+│   │   │   │   └── verification-token.repository.ts
+│   │   │   ├── carts/
+│   │   │   │   ├── carts.controller.ts
+│   │   │   │   ├── carts.model.ts
+│   │   │   │   ├── carts.repository.ts
+│   │   │   │   ├── carts.routes.ts
+│   │   │   │   ├── carts.service.ts
+│   │   │   │   ├── carts.types.ts
+│   │   │   │   ├── carts.validation.ts
+│   │   │   │   ├── index.ts
+│   │   │   │   └── README.md
+│   │   │   ├── catalog/
+│   │   │   │   ├── catalog.controller.ts
+│   │   │   │   ├── catalog.model.ts
+│   │   │   │   ├── catalog.repository.ts
+│   │   │   │   ├── catalog.routes.ts
+│   │   │   │   ├── catalog.service.ts
+│   │   │   │   ├── catalog.types.ts
+│   │   │   │   ├── catalog.validation.ts
+│   │   │   │   ├── index.ts
+│   │   │   │   └── README.md
+│   │   │   ├── categories/
+│   │   │   │   ├── categories.controller.ts
+│   │   │   │   ├── categories.model.ts
+│   │   │   │   ├── categories.repository.ts
+│   │   │   │   ├── categories.routes.ts
+│   │   │   │   ├── categories.service.ts
+│   │   │   │   ├── categories.types.ts
+│   │   │   │   ├── categories.validation.ts
+│   │   │   │   ├── index.ts
+│   │   │   │   └── README.md
+│   │   │   ├── checkout/
+│   │   │   │   ├── checkout.controller.ts
+│   │   │   │   ├── checkout.repository.ts
+│   │   │   │   ├── checkout.routes.ts
+│   │   │   │   ├── checkout.service.ts
+│   │   │   │   ├── checkout.types.ts
+│   │   │   │   ├── checkout.validation.ts
+│   │   │   │   ├── idempotency.model.ts
+│   │   │   │   ├── index.ts
+│   │   │   │   └── README.md
+│   │   │   ├── inventory/
+│   │   │   │   ├── index.ts
+│   │   │   │   ├── inventory.controller.ts
+│   │   │   │   ├── inventory.model.ts
+│   │   │   │   ├── inventory.repository.ts
+│   │   │   │   ├── inventory.routes.ts
+│   │   │   │   ├── inventory.service.ts
+│   │   │   │   ├── inventory.types.ts
+│   │   │   │   ├── inventory.validation.ts
+│   │   │   │   ├── README.md
+│   │   │   │   └── reservation.model.ts
+│   │   │   ├── notifications/
+│   │   │   │   ├── index.ts
+│   │   │   │   ├── notification.handler.ts
+│   │   │   │   ├── notifications.controller.ts
+│   │   │   │   ├── notifications.model.ts
+│   │   │   │   ├── notifications.repository.ts
+│   │   │   │   ├── notifications.routes.ts
+│   │   │   │   ├── notifications.service.ts
+│   │   │   │   ├── notifications.types.ts
+│   │   │   │   ├── notifications.validation.ts
+│   │   │   │   └── README.md
+│   │   │   ├── orders/
+│   │   │   │   ├── index.ts
+│   │   │   │   ├── order-state.ts
+│   │   │   │   ├── orders.controller.ts
+│   │   │   │   ├── orders.model.ts
+│   │   │   │   ├── orders.repository.ts
+│   │   │   │   ├── orders.routes.ts
+│   │   │   │   ├── orders.service.ts
+│   │   │   │   ├── orders.types.ts
+│   │   │   │   ├── orders.validation.ts
+│   │   │   │   └── README.md
+│   │   │   ├── payments/
+│   │   │   │   ├── index.ts
+│   │   │   │   ├── payment-state.ts
+│   │   │   │   ├── payment-webhook.controller.ts
+│   │   │   │   ├── payment-webhook.routes.ts
+│   │   │   │   ├── payments.controller.ts
+│   │   │   │   ├── payments.model.ts
+│   │   │   │   ├── payments.repository.ts
+│   │   │   │   ├── payments.routes.ts
+│   │   │   │   ├── payments.service.ts
+│   │   │   │   ├── payments.types.ts
+│   │   │   │   ├── payments.validation.ts
+│   │   │   │   ├── README.md
+│   │   │   │   ├── refund.model.ts
+│   │   │   │   └── webhook-event.model.ts
+│   │   │   ├── promotions/
+│   │   │   │   ├── index.ts
+│   │   │   │   ├── promotions.controller.ts
+│   │   │   │   ├── promotions.model.ts
+│   │   │   │   ├── promotions.repository.ts
+│   │   │   │   ├── promotions.routes.ts
+│   │   │   │   ├── promotions.service.ts
+│   │   │   │   ├── promotions.types.ts
+│   │   │   │   ├── promotions.validation.ts
+│   │   │   │   └── README.md
+│   │   │   ├── reviews/
+│   │   │   │   ├── index.ts
+│   │   │   │   ├── README.md
+│   │   │   │   ├── reviews.controller.ts
+│   │   │   │   ├── reviews.model.ts
+│   │   │   │   ├── reviews.repository.ts
+│   │   │   │   ├── reviews.routes.ts
+│   │   │   │   ├── reviews.service.ts
+│   │   │   │   ├── reviews.types.ts
+│   │   │   │   └── reviews.validation.ts
+│   │   │   ├── shipping/
+│   │   │   │   ├── index.ts
+│   │   │   │   ├── README.md
+│   │   │   │   ├── shipping.controller.ts
+│   │   │   │   ├── shipping.model.ts
+│   │   │   │   ├── shipping.repository.ts
+│   │   │   │   ├── shipping.routes.ts
+│   │   │   │   ├── shipping.service.ts
+│   │   │   │   ├── shipping.types.ts
+│   │   │   │   └── shipping.validation.ts
+│   │   │   ├── storefront/
+│   │   │   │   ├── storefront.controller.ts
+│   │   │   │   ├── storefront.model.ts
+│   │   │   │   ├── storefront.repository.ts
+│   │   │   │   ├── storefront.routes.ts
+│   │   │   │   ├── storefront.service.ts
+│   │   │   │   ├── storefront.types.ts
+│   │   │   │   └── storefront.validation.ts
+│   │   │   ├── uploads/
+│   │   │   │   ├── index.ts
+│   │   │   │   ├── README.md
+│   │   │   │   ├── uploads.controller.ts
+│   │   │   │   ├── uploads.model.ts
+│   │   │   │   ├── uploads.repository.ts
+│   │   │   │   ├── uploads.routes.ts
+│   │   │   │   ├── uploads.service.ts
+│   │   │   │   ├── uploads.types.ts
+│   │   │   │   └── uploads.validation.ts
+│   │   │   ├── users/
+│   │   │   │   ├── index.ts
+│   │   │   │   ├── README.md
+│   │   │   │   ├── users.controller.ts
+│   │   │   │   ├── users.model.ts
+│   │   │   │   ├── users.repository.ts
+│   │   │   │   ├── users.routes.ts
+│   │   │   │   ├── users.service.ts
+│   │   │   │   ├── users.types.ts
+│   │   │   │   └── users.validation.ts
+│   │   │   └── wishlists/
+│   │   │       ├── index.ts
+│   │   │       ├── README.md
+│   │   │       ├── wishlists.controller.ts
+│   │   │       ├── wishlists.model.ts
+│   │   │       ├── wishlists.repository.ts
+│   │   │       ├── wishlists.routes.ts
+│   │   │       ├── wishlists.service.ts
+│   │   │       ├── wishlists.types.ts
+│   │   │       └── wishlists.validation.ts
+│   │   ├── routes/
+│   │   │   └── index.ts
+│   │   ├── shared/
+│   │   │   ├── errors/
+│   │   │   │   ├── app-error.ts
+│   │   │   │   └── error-codes.ts
+│   │   │   ├── http/
+│   │   │   │   ├── api-response.ts
+│   │   │   │   └── pagination.ts
+│   │   │   ├── types/
+│   │   │   │   ├── auth.ts
+│   │   │   │   └── express.d.ts
+│   │   │   └── utils/
+│   │   │       ├── crypto.ts
+│   │   │       ├── date.ts
+│   │   │       ├── money.ts
+│   │   │       └── redact.ts
+│   │   ├── app.ts
+│   │   ├── server.ts
+│   │   └── worker.ts
+│   ├── tests/
+│   │   ├── contract/
+│   │   │   └── README.md
+│   │   ├── e2e/
+│   │   │   └── README.md
+│   │   ├── fixtures/
+│   │   │   ├── products.ts
+│   │   │   └── users.ts
+│   │   ├── helpers/
+│   │   │   ├── test-app.ts
+│   │   │   └── test-database.ts
+│   │   ├── integration/
+│   │   │   ├── homepage.test.ts
+│   │   │   └── README.md
+│   │   └── unit/
+│   │       └── README.md
+│   ├── .env.example
+│   ├── .env.test.example
+│   ├── eslint.config.mjs
+│   ├── package.json
+│   └── tsconfig.json
+├── docs/
+│   ├── api/
+│   │   └── openapi.yaml
+│   ├── api-conventions.md
+│   ├── architecture.md
+│   ├── data-and-checkout.md
+│   ├── file-inventory.md
+│   ├── folder-guide.md
+│   ├── homepage.md
+│   ├── implementation-plan.md
+│   ├── project-tree.txt
+│   └── security.md
+├── frontend/
+│   ├── public/
+│   │   ├── icons/
+│   │   │   └── README.md
+│   │   └── images/
+│   │       ├── banner-below/
+│   │       │   ├── Filament-pc.jpg
+│   │       │   ├── MS-PC.jpg
+│   │       │   ├── MW_PC-EN-139c8d33e2ed.jpg
+│   │       │   └── quick-link-1920-en_u34dio4f2z.jpg
+│   │       ├── banner-image/
+│   │       │   ├── a1mini-mo.jpeg
+│   │       │   ├── home-banner-mo-en_vzcivrqf37.jpg
+│   │       │   ├── home-banner-mo-en_yhy2ljgwc3.jpg
+│   │       │   └── R1-mo.jpg
+│   │       └── wcwd/
+│   │           ├── wcwd1.jpg
+│   │           ├── wcwd2.jpg
+│   │           ├── wcwd3.jpg
+│   │           └── wcwd5.jpg
+│   ├── src/
+│   │   ├── app/
+│   │   │   ├── (account)/
+│   │   │   │   └── account/
+│   │   │   │       ├── addresses/
+│   │   │   │       │   └── page.tsx
+│   │   │   │       ├── orders/
+│   │   │   │       │   ├── [orderId]/
+│   │   │   │       │   │   └── page.tsx
+│   │   │   │       │   └── page.tsx
+│   │   │   │       ├── profile/
+│   │   │   │       │   └── page.tsx
+│   │   │   │       ├── wishlist/
+│   │   │   │       │   └── page.tsx
+│   │   │   │       ├── layout.tsx
+│   │   │   │       └── page.tsx
+│   │   │   ├── (admin)/
+│   │   │   │   └── admin/
+│   │   │   │       ├── categories/
+│   │   │   │       │   └── page.tsx
+│   │   │   │       ├── customers/
+│   │   │   │       │   └── page.tsx
+│   │   │   │       ├── inventory/
+│   │   │   │       │   └── page.tsx
+│   │   │   │       ├── orders/
+│   │   │   │       │   ├── [orderId]/
+│   │   │   │       │   │   └── page.tsx
+│   │   │   │       │   └── page.tsx
+│   │   │   │       ├── products/
+│   │   │   │       │   ├── [productId]/
+│   │   │   │       │   │   └── page.tsx
+│   │   │   │       │   └── page.tsx
+│   │   │   │       ├── promotions/
+│   │   │   │       │   └── page.tsx
+│   │   │   │       ├── layout.tsx
+│   │   │   │       └── page.tsx
+│   │   │   ├── (auth)/
+│   │   │   │   ├── forgot-password/
+│   │   │   │   │   └── page.tsx
+│   │   │   │   ├── login/
+│   │   │   │   │   └── page.tsx
+│   │   │   │   ├── register/
+│   │   │   │   │   └── page.tsx
+│   │   │   │   ├── reset-password/
+│   │   │   │   │   └── page.tsx
+│   │   │   │   ├── verify-email/
+│   │   │   │   │   └── page.tsx
+│   │   │   │   └── layout.tsx
+│   │   │   ├── (storefront)/
+│   │   │   │   ├── cart/
+│   │   │   │   │   └── page.tsx
+│   │   │   │   ├── categories/
+│   │   │   │   │   └── [slug]/
+│   │   │   │   │       └── page.tsx
+│   │   │   │   ├── checkout/
+│   │   │   │   │   ├── return/
+│   │   │   │   │   │   └── page.tsx
+│   │   │   │   │   ├── layout.tsx
+│   │   │   │   │   └── page.tsx
+│   │   │   │   ├── products/
+│   │   │   │   │   ├── [slug]/
+│   │   │   │   │   │   └── page.tsx
+│   │   │   │   │   └── page.tsx
+│   │   │   │   ├── search/
+│   │   │   │   │   └── page.tsx
+│   │   │   │   ├── layout.tsx
+│   │   │   │   └── page.tsx
+│   │   │   ├── error.tsx
+│   │   │   ├── global-error.tsx
+│   │   │   ├── layout.tsx
+│   │   │   ├── loading.tsx
+│   │   │   ├── not-found.tsx
+│   │   │   ├── robots.ts
+│   │   │   └── sitemap.ts
+│   │   ├── components/
+│   │   │   ├── feedback/
+│   │   │   │   ├── empty-state.tsx
+│   │   │   │   ├── error-state.tsx
+│   │   │   │   └── unavailable-page.tsx
+│   │   │   ├── forms/
+│   │   │   │   ├── form-error.tsx
+│   │   │   │   └── form-field.tsx
+│   │   │   ├── layout/
+│   │   │   │   ├── admin-sidebar.tsx
+│   │   │   │   ├── brand-logo.tsx
+│   │   │   │   ├── site-footer.tsx
+│   │   │   │   └── site-header.tsx
+│   │   │   └── ui/
+│   │   │       ├── button.tsx
+│   │   │       ├── dialog.tsx
+│   │   │       ├── icon.tsx
+│   │   │       ├── input.tsx
+│   │   │       ├── pagination.tsx
+│   │   │       └── skeleton.tsx
+│   │   ├── config/
+│   │   │   ├── navigation.ts
+│   │   │   └── site.ts
+│   │   ├── contexts/
+│   │   │   └── session-context.tsx
+│   │   ├── features/
+│   │   │   ├── account/
+│   │   │   │   ├── components/
+│   │   │   │   │   └── account-view.tsx
+│   │   │   │   ├── hooks/
+│   │   │   │   │   └── use-account.ts
+│   │   │   │   ├── schemas/
+│   │   │   │   │   └── account.schema.ts
+│   │   │   │   ├── services/
+│   │   │   │   │   ├── account.api.ts
+│   │   │   │   │   └── account.server.ts
+│   │   │   │   ├── types/
+│   │   │   │   │   └── account.types.ts
+│   │   │   │   └── index.ts
+│   │   │   ├── admin/
+│   │   │   │   ├── components/
+│   │   │   │   │   └── admin-view.tsx
+│   │   │   │   ├── hooks/
+│   │   │   │   │   └── use-admin.ts
+│   │   │   │   ├── schemas/
+│   │   │   │   │   └── admin.schema.ts
+│   │   │   │   ├── services/
+│   │   │   │   │   ├── admin.api.ts
+│   │   │   │   │   └── admin.server.ts
+│   │   │   │   ├── types/
+│   │   │   │   │   └── admin.types.ts
+│   │   │   │   └── index.ts
+│   │   │   ├── auth/
+│   │   │   │   ├── components/
+│   │   │   │   │   └── auth-view.tsx
+│   │   │   │   ├── hooks/
+│   │   │   │   │   └── use-auth.ts
+│   │   │   │   ├── schemas/
+│   │   │   │   │   └── auth.schema.ts
+│   │   │   │   ├── services/
+│   │   │   │   │   ├── auth.api.ts
+│   │   │   │   │   └── auth.server.ts
+│   │   │   │   ├── types/
+│   │   │   │   │   └── auth.types.ts
+│   │   │   │   └── index.ts
+│   │   │   ├── cart/
+│   │   │   │   ├── components/
+│   │   │   │   │   └── cart-view.tsx
+│   │   │   │   ├── hooks/
+│   │   │   │   │   └── use-cart.ts
+│   │   │   │   ├── schemas/
+│   │   │   │   │   └── cart.schema.ts
+│   │   │   │   ├── services/
+│   │   │   │   │   ├── cart.api.ts
+│   │   │   │   │   └── cart.server.ts
+│   │   │   │   ├── types/
+│   │   │   │   │   └── cart.types.ts
+│   │   │   │   └── index.ts
+│   │   │   ├── catalog/
+│   │   │   │   ├── components/
+│   │   │   │   │   └── catalog-view.tsx
+│   │   │   │   ├── hooks/
+│   │   │   │   │   └── use-catalog.ts
+│   │   │   │   ├── schemas/
+│   │   │   │   │   └── catalog.schema.ts
+│   │   │   │   ├── services/
+│   │   │   │   │   ├── catalog.api.ts
+│   │   │   │   │   └── catalog.server.ts
+│   │   │   │   ├── types/
+│   │   │   │   │   └── catalog.types.ts
+│   │   │   │   └── index.ts
+│   │   │   ├── checkout/
+│   │   │   │   ├── components/
+│   │   │   │   │   └── checkout-view.tsx
+│   │   │   │   ├── hooks/
+│   │   │   │   │   └── use-checkout.ts
+│   │   │   │   ├── schemas/
+│   │   │   │   │   └── checkout.schema.ts
+│   │   │   │   ├── services/
+│   │   │   │   │   ├── checkout.api.ts
+│   │   │   │   │   └── checkout.server.ts
+│   │   │   │   ├── types/
+│   │   │   │   │   └── checkout.types.ts
+│   │   │   │   └── index.ts
+│   │   │   ├── homepage/
+│   │   │   │   ├── components/
+│   │   │   │   │   ├── hero-slider.tsx
+│   │   │   │   │   └── support-widget.tsx
+│   │   │   │   ├── hooks/
+│   │   │   │   │   └── use-hero-slider.ts
+│   │   │   │   ├── services/
+│   │   │   │   │   └── homepage.server.ts
+│   │   │   │   └── types/
+│   │   │   │       └── homepage.types.ts
+│   │   │   ├── inventory/
+│   │   │   │   ├── components/
+│   │   │   │   │   └── inventory-view.tsx
+│   │   │   │   ├── hooks/
+│   │   │   │   │   └── use-inventory.ts
+│   │   │   │   ├── schemas/
+│   │   │   │   │   └── inventory.schema.ts
+│   │   │   │   ├── services/
+│   │   │   │   │   ├── inventory.api.ts
+│   │   │   │   │   └── inventory.server.ts
+│   │   │   │   ├── types/
+│   │   │   │   │   └── inventory.types.ts
+│   │   │   │   └── index.ts
+│   │   │   ├── orders/
+│   │   │   │   ├── components/
+│   │   │   │   │   └── orders-view.tsx
+│   │   │   │   ├── hooks/
+│   │   │   │   │   └── use-orders.ts
+│   │   │   │   ├── schemas/
+│   │   │   │   │   └── orders.schema.ts
+│   │   │   │   ├── services/
+│   │   │   │   │   ├── orders.api.ts
+│   │   │   │   │   └── orders.server.ts
+│   │   │   │   ├── types/
+│   │   │   │   │   └── orders.types.ts
+│   │   │   │   └── index.ts
+│   │   │   ├── payments/
+│   │   │   │   ├── components/
+│   │   │   │   │   └── payments-view.tsx
+│   │   │   │   ├── hooks/
+│   │   │   │   │   └── use-payments.ts
+│   │   │   │   ├── schemas/
+│   │   │   │   │   └── payments.schema.ts
+│   │   │   │   ├── services/
+│   │   │   │   │   ├── payments.api.ts
+│   │   │   │   │   └── payments.server.ts
+│   │   │   │   ├── types/
+│   │   │   │   │   └── payments.types.ts
+│   │   │   │   └── index.ts
+│   │   │   ├── promotions/
+│   │   │   │   ├── components/
+│   │   │   │   │   └── promotions-view.tsx
+│   │   │   │   ├── hooks/
+│   │   │   │   │   └── use-promotions.ts
+│   │   │   │   ├── schemas/
+│   │   │   │   │   └── promotions.schema.ts
+│   │   │   │   ├── services/
+│   │   │   │   │   ├── promotions.api.ts
+│   │   │   │   │   └── promotions.server.ts
+│   │   │   │   ├── types/
+│   │   │   │   │   └── promotions.types.ts
+│   │   │   │   └── index.ts
+│   │   │   ├── reviews/
+│   │   │   │   ├── components/
+│   │   │   │   │   └── reviews-view.tsx
+│   │   │   │   ├── hooks/
+│   │   │   │   │   └── use-reviews.ts
+│   │   │   │   ├── schemas/
+│   │   │   │   │   └── reviews.schema.ts
+│   │   │   │   ├── services/
+│   │   │   │   │   ├── reviews.api.ts
+│   │   │   │   │   └── reviews.server.ts
+│   │   │   │   ├── types/
+│   │   │   │   │   └── reviews.types.ts
+│   │   │   │   └── index.ts
+│   │   │   ├── shipping/
+│   │   │   │   ├── components/
+│   │   │   │   │   └── shipping-view.tsx
+│   │   │   │   ├── hooks/
+│   │   │   │   │   └── use-shipping.ts
+│   │   │   │   ├── schemas/
+│   │   │   │   │   └── shipping.schema.ts
+│   │   │   │   ├── services/
+│   │   │   │   │   ├── shipping.api.ts
+│   │   │   │   │   └── shipping.server.ts
+│   │   │   │   ├── types/
+│   │   │   │   │   └── shipping.types.ts
+│   │   │   │   └── index.ts
+│   │   │   └── wishlist/
+│   │   │       ├── components/
+│   │   │       │   └── wishlist-view.tsx
+│   │   │       ├── hooks/
+│   │   │       │   └── use-wishlist.ts
+│   │   │       ├── schemas/
+│   │   │       │   └── wishlist.schema.ts
+│   │   │       ├── services/
+│   │   │       │   ├── wishlist.api.ts
+│   │   │       │   └── wishlist.server.ts
+│   │   │       ├── types/
+│   │   │       │   └── wishlist.types.ts
+│   │   │       └── index.ts
+│   │   ├── hooks/
+│   │   │   ├── use-debounce.ts
+│   │   │   └── use-media-query.ts
+│   │   ├── lib/
+│   │   │   ├── api/
+│   │   │   │   ├── client.ts
+│   │   │   │   ├── endpoints.ts
+│   │   │   │   ├── errors.ts
+│   │   │   │   └── server.ts
+│   │   │   ├── auth/
+│   │   │   │   ├── permissions.ts
+│   │   │   │   └── session.server.ts
+│   │   │   ├── env/
+│   │   │   │   ├── client.ts
+│   │   │   │   └── server.ts
+│   │   │   └── utils/
+│   │   │       ├── cn.ts
+│   │   │       ├── currency.ts
+│   │   │       └── date.ts
+│   │   ├── providers/
+│   │   │   ├── app-providers.tsx
+│   │   │   └── query-provider.tsx
+│   │   ├── styles/
+│   │   │   ├── globals.css
+│   │   │   └── tokens.css
+│   │   └── types/
+│   │       ├── api.ts
+│   │       └── common.ts
+│   ├── tests/
+│   │   ├── components/
+│   │   │   ├── homepage.test.tsx
+│   │   │   └── README.md
+│   │   ├── e2e/
+│   │   │   └── README.md
+│   │   ├── fixtures/
+│   │   │   └── README.md
+│   │   ├── unit/
+│   │   │   └── README.md
+│   │   └── setup.ts
+│   ├── .env.example
+│   ├── AGENTS.md
+│   ├── eslint.config.mjs
+│   ├── next-env.d.ts
+│   ├── next.config.ts
+│   ├── package.json
+│   └── tsconfig.json
+├── infrastructure/
+│   └── README.md
+├── scripts/
+│   └── start-local-mongo.mjs
+├── .editorconfig
+├── .gitattributes
+├── .gitignore
+├── .prettierignore
+├── package-lock.json
+├── package.json
+├── prettier.config.mjs
+├── README.md
+├── tsconfig.base.json
+└── vitest.config.mts

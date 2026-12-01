@@ -1,0 +1,151 @@
+.section {
+  padding: 80px 24px 136px;
+  background: #fff;
+  color: var(--ink);
+}
+
+.inner {
+  max-width: 1200px;
+  margin-inline: auto;
+}
+
+.heading {
+  margin: 0 0 24px;
+  font-size: 34px;
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.5px;
+  text-align: center;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.card {
+  position: relative;
+  min-width: 0;
+  aspect-ratio: 4 / 5;
+  background: #f2fbff;
+}
+
+.image {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+
+.copy {
+  position: absolute;
+  top: 42px;
+  right: 16px;
+  left: 16px;
+  text-align: center;
+}
+
+.cardTitle {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.2px;
+}
+
+.cardTitle span {
+  display: block;
+}
+
+.link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  min-height: 32px;
+  margin-top: 10px;
+  color: var(--brand-green);
+  font-size: 16px;
+  line-height: 1.5;
+  text-underline-offset: 4px;
+}
+
+.link:hover {
+  color: #008c35;
+  text-decoration: underline;
+}
+
+@media (max-width: 1199px) {
+  .section {
+    padding-block: 56px 80px;
+  }
+
+  .heading {
+    font-size: 30px;
+  }
+
+  .grid {
+    gap: 18px;
+  }
+
+  .copy {
+    top: 28px;
+    right: 12px;
+    left: 12px;
+  }
+
+  .cardTitle {
+    font-size: clamp(18px, 2vw, 24px);
+  }
+
+  .link {
+    min-height: 44px;
+    margin-top: 4px;
+  }
+}
+
+@media (min-width: 640px) and (max-width: 899px) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .card:last-child {
+    grid-column: 1 / -1;
+    justify-self: center;
+    width: calc((100% - 18px) / 2);
+  }
+}
+
+@media (max-width: 639px) {
+  .section {
+    padding: 24px 16px 56px;
+  }
+
+  .heading {
+    margin-bottom: 24px;
+    font-size: 28px;
+    letter-spacing: -0.4px;
+  }
+
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+    max-width: 384px;
+    margin-inline: auto;
+  }
+
+  .copy {
+    top: 32px;
+    right: 16px;
+    left: 16px;
+  }
+
+  .cardTitle {
+    font-size: clamp(20px, 5.6vw, 24px);
+  }
+
+  .link {
+    margin-top: 6px;
+  }
+}

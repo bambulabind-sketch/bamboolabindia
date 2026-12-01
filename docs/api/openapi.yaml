@@ -1,0 +1,189 @@
+openapi: 3.1.0
+info:
+  title: Commerce API
+  version: 0.1.0
+  description: Public homepage content API. Future commerce operations remain unspecified.
+servers:
+  - url: /api/v1
+paths:
+  /storefront/homepage:
+    get:
+      operationId: getHomepage
+      summary: Read published homepage navigation and hero content
+      security: []
+      responses:
+        '200':
+          description: Validated homepage content from MongoDB
+          headers:
+            X-Request-Id:
+              schema: { type: string, format: uuid }
+            Cache-Control:
+              schema: { type: string }
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [data, meta]
+                properties:
+                  data: { $ref: '#/components/schemas/Homepage' }
+                  meta: { $ref: '#/components/schemas/Meta' }
+        '503':
+          description: Homepage content has not been configured
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/ApiError' }
+        '500':
+          description: Safe unexpected-error response
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/ApiError' }
+  /newsletter/subscriptions:
+    post:
+      operationId: requestNewsletterSubscription
+      summary: Save an explicitly consented newsletter request
+      description: Public, non-authenticated request collection. Stores requested status; campaign delivery and email verification are not configured. Requires an allowed Origin and is limited to 30 requests per IP-derived bucket per 10 minutes.
+      security: []
+      parameters:
+        - in: header
+          name: X-Requested-With
+          required: true
+          schema: { type: string, const: commerce-storefront }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [email, consent]
+              properties:
+                email: { type: string, format: email, maxLength: 254 }
+                consent: { type: boolean, const: true }
+      responses:
+        '202':
+          description: Request saved or already recorded; response does not disclose address membership
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [data, meta]
+                properties:
+                  data:
+                    type: object
+                    required: [message]
+                    properties:
+                      message: { type: string }
+                  meta: { $ref: '#/components/schemas/Meta' }
+        '400':
+          description: Invalid email, consent, fields, or JSON
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/ApiError' }
+        '403':
+          description: Origin or storefront request marker is missing or not allowed
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/ApiError' }
+        '413':
+          description: Request exceeds the 4 KB JSON limit
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/ApiError' }
+        '429':
+          description: Rate limit exceeded
+          headers:
+            Retry-After:
+              schema: { type: integer, minimum: 1 }
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/ApiError' }
+components:
+  schemas:
+    Meta:
+      type: object
+      required: [requestId]
+      properties:
+        requestId: { type: string, format: uuid }
+    ApiError:
+      type: object
+      required: [error, meta]
+      properties:
+        error:
+          type: object
+          required: [code, message]
+          properties:
+            code: { type: string }
+            message: { type: string }
+        meta: { $ref: '#/components/schemas/Meta' }
+    NavigationLink:
+      type: object
+      required: [label, href]
+      properties:
+        label: { type: string, minLength: 1 }
+        href:
+          {
+            type: string,
+            format: uri,
+            description: Approved official HTTPS destination,
+          }
+        description: { type: string }
+        image:
+          type: string
+          pattern: '^/images/(navigation|wcwd)/[a-zA-Z0-9_.-]+$'
+        cta: { type: string }
+        group: { type: string }
+    NavigationItem:
+      allOf:
+        - $ref: '#/components/schemas/NavigationLink'
+        - type: object
+          required: [id]
+          properties:
+            id: { type: string }
+            layout: { type: string, enum: [products, features, editorial, links] }
+            sectionTitle: { type: string }
+            actions:
+              type: array
+              items: { $ref: '#/components/schemas/NavigationLink' }
+            children:
+              type: array
+              items: { $ref: '#/components/schemas/NavigationLink' }
+    HeroSlide:
+      type: object
+      required:
+        [
+          id,
+          eyebrow,
+          title,
+          subtitle,
+          image,
+          imageAlt,
+          theme,
+          position,
+          buyHref,
+          learnHref,
+        ]
+      properties:
+        id: { type: string }
+        eyebrow: { type: string }
+        title: { type: string }
+        subtitle: { type: string }
+        image:
+          { type: string, pattern: '^/images/banner-image/[a-zA-Z0-9_.-]+$' }
+        imageAlt: { type: string }
+        theme: { type: string, enum: [light, dark] }
+        position: { type: string, description: CSS object-position percentages }
+        buyHref: { type: string, format: uri }
+        learnHref: { type: string, format: uri }
+    Homepage:
+      type: object
+      required: [key, navigation, slides]
+      properties:
+        key: { type: string, const: homepage }
+        navigation:
+          type: array
+          minItems: 1
+          items: { $ref: '#/components/schemas/NavigationItem' }
+        slides:
+          type: array
+          minItems: 1
+          items: { $ref: '#/components/schemas/HeroSlide' }

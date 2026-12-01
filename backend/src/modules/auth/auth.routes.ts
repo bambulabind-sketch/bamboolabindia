@@ -1,0 +1,21 @@
+import express from 'express';
+import { loadSession, requireCSRF, requireUser } from './auth.security.js';
+import { mongoRateLimit } from '../../middleware/rate-limit.middleware.js';
+import * as controller from './auth.controller.js';
+export const authRouter = express.Router();
+authRouter.use(loadSession);
+authRouter.get('/session', controller.sessionController);
+authRouter.get('/csrf', mongoRateLimit('csrf', 120, 600000), controller.csrfController);
+authRouter.use(requireCSRF, express.json({ limit: '12kb' }));
+authRouter.post('/register', mongoRateLimit('register', 12, 900000), controller.registerController);
+authRouter.post('/login', mongoRateLimit('login', 30, 900000), controller.loginController);
+authRouter.post('/recover', mongoRateLimit('recover', 10, 900000), controller.recoveryController);
+authRouter.post('/logout', controller.logoutController);
+authRouter.use(requireUser);
+authRouter.patch('/password', mongoRateLimit('password', 10, 900000), controller.passwordController);
+authRouter.post('/recovery-code', mongoRateLimit('recovery-code', 10, 900000), controller.recoveryCodeController);
+authRouter.delete('/sessions/:id', controller.revokeController);
+// Read-only requests still require a valid authenticated session, without a CSRF token.
+export const sessionRouter = express.Router();
+sessionRouter.use(loadSession, requireUser);
+sessionRouter.get('/', controller.sessionsController);

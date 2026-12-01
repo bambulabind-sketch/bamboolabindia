@@ -1,0 +1,15 @@
+'use client';
+import Link from 'next/link';
+import { api } from '@/lib/api/account-client';
+import { useResource,useMutation } from '../hooks/use-resource';
+import type { CartData } from '../types/account.types';
+import { money } from '../types/account.types';
+import { Heading,Loading,LoadError,EmptyState,Feedback } from './account-ui';
+import styles from './account.module.css';
+export function CartView(){
+  const resource=useResource<CartData>('/account/cart'),action=useMutation();
+  const quantity=(id:string,value:number)=>void action.run(async()=>{resource.setData(await api<CartData>('/account/cart',{method:'PATCH',body:{productId:id,quantity:value}}));});
+  if(resource.loading)return <Loading/>;if(resource.error||!resource.data)return <LoadError error={resource.error} retry={()=>void resource.reload()}/>;
+  const cart=resource.data;
+  return <><Heading title="My cart" description="One step closer to your next creation." action={<Link className={styles.textButton} href="/products">Continue shopping </Link>}/><Feedback error={action.error} success={action.success}/>{cart.lines.length?<div className={styles.detailGrid}><section className={styles.card}>{cart.lines.map(({product,quantity:count,lineTotal})=><article key={product.id} className={styles.cartLine}>{product.image?<img src={product.image} alt=""/>:<span/>}<div><h2>{product.name}</h2><p>{money(product.price)} each</p>{!product.available&&<p>Unavailable. Remove this item before checkout.</p>}<div className={styles.cartMeta}><div className={styles.quantity}><button aria-label={'Decrease '+product.name+' quantity'} disabled={action.busy||count<=1} onClick={()=>quantity(product.id,count-1)}>-</button><output aria-label={product.name+' quantity'}>{count}</output><button aria-label={'Increase '+product.name+' quantity'} disabled={action.busy||count>=10||(product.stock!==null&&count>=product.stock)} onClick={()=>quantity(product.id,count+1)}>+</button></div><button className={styles.textButton} disabled={action.busy} onClick={()=>void action.run(async()=>{resource.setData(await api<CartData>('/account/cart/'+product.id,{method:'DELETE'}));},'Item removed.')}>Remove</button></div></div><strong className={styles.cartPrice}>{money(lineTotal)}</strong></article>)}</section><section className={styles.card}><h2>Order summary</h2><div className={styles.totals} style={{margin:'24px 0'}}><div><span>Subtotal</span><span>{money(cart.total)}</span></div><div><span>Delivery</span><span>No additional charge</span></div><div><span>Total</span><span>{money(cart.total)}</span></div></div>{cart.lines.every(line=>line.product.available)?<Link className={styles.primary+' '+styles.fullWidth} href="/checkout">Proceed to checkout </Link>:<p className={styles.error}>Remove unavailable items to continue.</p>}<p className={styles.muted} style={{marginTop:16}}>Cash on delivery. You pay after your order is confirmed and delivered.</p></section></div>:<EmptyState icon="cart" title="Your cart has room for possibility" description="Explore our products and add something for your next project." href="/products" label="Explore products"/>}</>;
+}
