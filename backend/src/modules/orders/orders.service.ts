@@ -26,6 +26,15 @@ export async function checkout(ownerId: string, addressId: string, revision: num
   let result: OrderDocument | null = null;
   try {
     await session.withTransaction(async () => {
+      // A concurrent request may have committed while this transaction was
+      // starting or retrying. Read the key in the same snapshot as the cart.
+      result = null;
+      const committed = await Order.findOne({ ownerId, idempotencyKey }).session(session);
+      if (committed) {
+        if (committed.requestFingerprint !== requestFingerprint) throw new AppError(409, 'CHECKOUT_KEY_REUSED', 'Start a new checkout after changing your order.');
+        result = committed;
+        return;
+      }
       const user = await User.findById(ownerId).session(session), cart = await Cart.findOne({ ownerId }).session(session);
       const address = user?.addresses.id(addressId);
       if (!address) throw new AppError(400, 'ADDRESS_REQUIRED', 'Choose one of your saved delivery addresses.');

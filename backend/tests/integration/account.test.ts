@@ -24,7 +24,7 @@ class Browser {
   async request(path:string,method='GET',body?:unknown,extra:Record<string,string>={}){
     if(method!=='GET'&&!this.csrf){const bootstrap=await this.request('/auth/csrf');this.csrf=bootstrap.body.data.csrfToken;}
     const response=await fetch(origin+'/api/v1'+path,{method,headers:{Origin:'http://localhost:3000',...(this.cookie?{Cookie:this.cookie}:{}),...(method==='GET'?{}:{'X-CSRF-Token':this.csrf}),...(body===undefined?{}:{'Content-Type':'application/json'}),...extra},...(body===undefined?{}:{body:JSON.stringify(body)})});
-    for(const cookie of response.headers.getSetCookie()){this.cookie=cookie.split(';')[0]!;if(this.cookie.endsWith('='))this.cookie='';}
+    for(const cookie of response.headers.getSetCookie()){this.cookie=cookie.split(';')[0]!;if(this.cookie.endsWith('=')){this.cookie='';this.csrf='';}}
     const result=await response.json().catch(()=>null);
     if(result?.data?.csrfToken)this.csrf=result.data.csrfToken;
     return {status:response.status,body:result,headers:response.headers};

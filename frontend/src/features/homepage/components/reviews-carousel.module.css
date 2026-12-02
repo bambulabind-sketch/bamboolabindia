@@ -66,6 +66,7 @@
 
 .caption {
   display: flex;
+  min-width: 0;
   align-items: center;
   gap: 10px;
   margin-top: 12px;
@@ -86,7 +87,11 @@
 
 .videoTitle {
   display: -webkit-box;
+  /* Override the global fixed-size button rule: this button is flexible text
+     beside a fixed-size avatar, not a fixed-size carousel control. */
+  flex: 1 1 0%;
   min-width: 0;
+  overflow-wrap: anywhere;
   max-height: 42px;
   overflow: hidden;
   padding: 0;

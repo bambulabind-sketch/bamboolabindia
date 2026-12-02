@@ -17,7 +17,17 @@ async function check(path) {
     }
     if (!result.ok) throw new Error(path + ' returned ' + result.status);
     if (!result.headers.get('content-type')?.includes('text/html')) return;
-    const document = new JSDOM(await result.text()).window.document;
+    const dom = new JSDOM(await result.text());
+    const document = dom.window.document;
+    const headings = [...document.querySelectorAll('h1')].map(heading => heading.textContent.trim());
+    if (headings.some(heading => heading === 'Page not found.' || heading === 'Something went wrong.' || heading.includes('be right back.'))) throw new Error(path + ' rendered a missing-page or error screen');
+    const refresh = document.querySelector('meta[http-equiv="refresh"]')?.getAttribute('content')?.match(/url=(.*)$/i)?.[1];
+    if (refresh) {
+      const target = new URL(refresh, url);
+      if (target.origin !== origin) throw new Error(path + ' has a streamed redirect outside the store');
+      if (path.startsWith('/account/') && target.pathname === '/login' && target.searchParams.get('next') !== path) throw new Error(path + ' lost its login continuation');
+      pending.add(target.pathname + target.search);
+    }
     for (const element of document.querySelectorAll('a[href]')) {
       const href = element.getAttribute('href');
       const target = new URL(href, origin);
@@ -28,6 +38,7 @@ async function check(path) {
       const src = new URL(image.getAttribute('src'), origin);
       if (src.origin === origin && src.pathname.startsWith('/images/')) pending.add(src.pathname);
     }
+    dom.window.close();
     return;
   }
   throw new Error(path + ' exceeded the redirect limit');

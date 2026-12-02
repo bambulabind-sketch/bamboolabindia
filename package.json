@@ -20,6 +20,7 @@
     "db:local": "node scripts/start-local-mongo.mjs",
     "test:components": "vitest run",
     "test:links": "node scripts/verify-local-links.mjs",
+    "test:responsive": "node frontend/tests/e2e/homepage-responsive.mjs",
     "test": "npm run test:components && npm run test:api"
   },
   "devDependencies": {
@@ -28,6 +29,7 @@
     "@testing-library/user-event": "14.6.13",
     "concurrently": "^9.2.0",
     "jsdom": "26.1.0",
+    "playwright-core": "1.65.1",
     "prettier": "3.10.1",
     "typescript": "^5.9.3",
     "vitest": "5.1.2"

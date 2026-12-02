@@ -21,7 +21,7 @@ function DiscoveryCard({ card }: { card: DiscoveryCardData }) {
         width={card.image.width}
         height={card.image.height}
         alt={card.image.alt}
-        sizes="(max-width: 639px) 185vw, (max-width: 1199px) 93vw, 80vw"
+        sizes="(max-width: 639px) 100vw, (max-width: 1199px) 50vw, 80vw"
         quality={90}
       />
       <div className={styles.copy}>

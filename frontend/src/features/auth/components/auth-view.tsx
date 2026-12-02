@@ -25,6 +25,7 @@ export function AuthView({ mode }: { mode: 'login' | 'register' | 'recover' }) {
     await action.run(async () => {
       if (recover) {
         const response = await api<{ message: string }>('/auth/recover', { method: 'POST', body: { email: form.get('email'), recoveryCode: String(form.get('recoveryCode')).trim(), newPassword: password } });
+        auth.accept({ user: null, csrfToken: null });
         action.setSuccess(response.message); return;
       }
       const body = register ? { name: form.get('name'), email: form.get('email'), password, terms: form.get('terms') === 'on' } : { email: form.get('email'), password };

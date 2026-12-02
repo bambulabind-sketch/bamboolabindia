@@ -28,6 +28,10 @@
 .card {
   position: relative;
   display: block;
+  /* Keep the minimum height from transferring a larger aspect-ratio width
+     to the grid item on narrow screens. */
+  width: 100%;
+  max-width: 100%;
   min-width: 0;
   aspect-ratio: 2484 / 1500;
   overflow: hidden;
@@ -71,6 +75,7 @@
 
 .text {
   min-width: 0;
+  overflow-wrap: anywhere;
 }
 
 .cardTitle {
