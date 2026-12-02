@@ -1,9 +1,9 @@
 import 'server-only';
 import { cache } from 'react';
+import { apiOrigin } from '@/lib/api/server-origin';
 import type { HomepageContent } from '../types/homepage.types';
 export const getHomepage = cache(async (): Promise<HomepageContent> => {
-  const origin = process.env.API_INTERNAL_URL || 'http://127.0.0.1:4000';
-  const response = await fetch(new URL('/api/v1/storefront/homepage', origin), {
+  const response = await fetch(new URL('/api/v1/storefront/homepage', apiOrigin), {
     cache: 'no-store',
     signal: AbortSignal.timeout(8000),
   });

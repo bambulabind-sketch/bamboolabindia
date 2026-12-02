@@ -8,7 +8,7 @@ const nextConfig: NextConfig = {
       {
         source: '/api/v1/:path*',
         destination:
-          (process.env.API_INTERNAL_URL || 'http://127.0.0.1:4000') +
+          (process.env.API_INTERNAL_URL || 'https://bamboolabindia.onrender.com').replace(/\/$/, '') +
           '/api/v1/:path*',
       },
     ];
